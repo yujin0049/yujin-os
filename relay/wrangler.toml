@@ -1,0 +1,12 @@
+name = "yujin-relay"
+main = "index.mjs"
+compatibility_date = "2026-05-01"
+workers_dev = true
+
+[vars]
+ALLOWED_CHAT_ID = ""
+GROK_MODEL = ""
+
+[[kv_namespaces]]
+binding = "RELAY"
+id = ""

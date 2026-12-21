@@ -13,13 +13,6 @@ import os
 from . import perms
 
 
-def allowed(principal, scope, access="read", capability=None):
-    """True if the call would go through without a prompt."""
-    if scope is None:
-        return True
-    return perms.mode_for(principal, scope, access, capability)[0] == "allow"
-
-
 def origin_known(origin):
     return perms.origin_known(origin)
 

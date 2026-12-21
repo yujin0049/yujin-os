@@ -48,6 +48,13 @@ class WebappTests(tg.Base):
             self.assertIn("style-src 'self'", h["Content-Security-Policy"])
         host = "settings.app.localhost:%d" % self.port
         self.assertEqual(self.get(host, "/_grokbot/mascot.js")[0], 200)
+        code, h, body = self.get(host, "/_grokbot/sw-shell.js")
+        self.assertEqual((code, h["Content-Type"]), (200, "text/javascript; charset=utf-8"))
+        self.assertIn(b"addEventListener(\"fetch\"", body)
+        for app in ("files", "notes", "player", "settings", "sysmon"):
+            sw = open(os.path.join(tg.SF, "usr", "share", "grokbot", "webapps", app, "sw.js"), encoding="utf-8").read()
+            self.assertIn('importScripts("/_grokbot/sw-shell.js")', sw)
+            self.assertIn("/_grokbot/sw-shell.js", sw)
         for path in ("/_grokbot/../webapps/settings/app.js", "/_grokbot/", "/_grokbot/.x.css", "/_grokbot/nope.css"):
             self.assertEqual(self.get(host, path)[0], 404, path)
         self.assertEqual(self.get("evil.app.localhost:%d" % self.port, "/_grokbot/tokens.css")[0], 404)

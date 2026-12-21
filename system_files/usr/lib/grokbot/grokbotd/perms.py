@@ -155,11 +155,6 @@ def session_allow(principal, scope):
         _session.setdefault(principal, set()).add(scope)
 
 
-def session_scopes(principal):
-    with _lock:
-        return sorted(_session.get(principal, ()))
-
-
 def mode_for(principal, scope, access, capability=None):
     """Effective mode and where it came from: (mode, source)."""
     if scope not in SCOPES:
